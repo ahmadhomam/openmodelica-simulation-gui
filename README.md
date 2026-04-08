@@ -49,11 +49,18 @@ Dependency Mapping: Verified and bundled all runtime DLLs (GCC and GFortran runt
 ---
 
 ## Installation & Setup
+This repository uses Git LFS for large simulation binaries. To clone the full project including DLLs:
 
-**1. Clone the repository**
+**1. Installing required tools**
+
+Install Git LFS.
 ```bash
-git clone https://github.com/ahmadhomam/openmodelica-simulation-gui.git
-cd openmodelica-simulation-gui
+Run git lfs install.
+```
+
+Clone the repo:
+```bash
+git clone https://github.com/ahmadhomam/openmodelica-simulation-gui.git.
 ```
 
 **2. (Recommended) Create a virtual environment**
@@ -68,6 +75,7 @@ source venv/bin/activate
 ```
 
 **3. Install dependencies**
+Navigate to the folder and run:
 ```bash
 pip install -r requirements.txt
 ```
