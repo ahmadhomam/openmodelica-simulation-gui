@@ -5,6 +5,26 @@ A desktop application built with **Python** and **PyQt6** that launches OpenMode
 > Built as part of the FOSSEE OpenModelica screening task.
 
 ---
+###  Modeling & Portability Fixes
+
+1. Numerical Stability (Tank2.mo)
+- Issue: The simulation crashed at $t = 0$ due to a "Division by Zero" error in the time constant calculation ($T = V/Q1$).
+
+- Fix: Implemented a safety threshold: T = if Q1 > 0.001 then V/Q1 else 0;
+
+- Reasoning: Since $Q1$ is $0$ during the initial startup phase, this guard ensures the simulation initializes correctly and remains stable during "dry" periods.
+
+2. Physical Consistency (FlowConnect.mo)
+- Issue: Mass flow was not balancing correctly across connected components.
+
+- Fix: Added the flow keyword to the Real F variable within the connector.
+
+- Reasoning: In Modelica, the flow prefix is critical for enforcing Kirchhoff’s Current Law (conservation of mass). Without it, the variable is treated as a potential (like pressure), leading to non-physical simulation results.
+
+3. Environment Portability & Deployment
+Self-Contained Launcher: Modified the execution logic (and TwoConnectedTanks.bat) to use relative paths. This ensures the simulation does not attempt to reference C:/Program Files/OpenModelica, making it truly portable.
+
+Dependency Mapping: Verified and bundled all runtime DLLs (GCC and GFortran runtimes) to allow execution on machines without an OpenModelica installation. See FRESH_ENV_REQUIREMENTS.md for the full dependency list.
 
 ## Features
 
@@ -32,8 +52,8 @@ A desktop application built with **Python** and **PyQt6** that launches OpenMode
 
 **1. Clone the repository**
 ```bash
-git clone https://github.com/<your-username>/openmodelica-pyqt-app.git
-cd openmodelica-pyqt-app
+git clone https://github.com/ahmadhomam/openmodelica-simulation-gui.git
+cd openmodelica-simulation-gui
 ```
 
 **2. (Recommended) Create a virtual environment**
@@ -73,15 +93,6 @@ python main.py
 > ![App Screenshot](Screenshots/Screenshot 2026-04-08 170030.png)
 
 ---
-
-## How It Works
-(brief explanation of the -override flag and subprocess call)
-
-## Project Structure
-(the folder layout)
-
-## Simulation Constraint
-The app enforces: 0 ≤ startTime < stopTime < 5
 
 ## How It Works
 
