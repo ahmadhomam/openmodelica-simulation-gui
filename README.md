@@ -1,11 +1,8 @@
-# OpenModelica Simulation Runner
+## OpenModelica Simulation Runner
 
 A desktop application built with **Python** and **PyQt6** that launches OpenModelica-compiled simulation executables with configurable time parameters — no command line required.
 
-> Built as part of the FOSSEE OpenModelica screening task.
-
----
-###  Modeling & Portability Fixes
+## Modeling & Portability Fixes
 
 1. Numerical Stability (Tank2.mo)
 - Issue: The simulation crashed at $t = 0$ due to a "Division by Zero" error in the time constant calculation ($T = V/Q1$).
@@ -55,7 +52,7 @@ This repository uses Git LFS for large simulation binaries. To clone the full pr
 
 Install Git LFS.
 ```bash
-Run git lfs install.
+git lfs install.
 ```
 
 Clone the repo:

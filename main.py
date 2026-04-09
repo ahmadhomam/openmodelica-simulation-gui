@@ -1,11 +1,10 @@
 """
-OpenModelica Simulation Runner
-================================
-A PyQt6 desktop application to launch and monitor OpenModelica
-compiled simulation executables with configurable time parameters.
+OpenModelica Simulation GUI
+Author: Homam
+Date: April 2026
 
-Author  : <Your Name>
-License : MIT
+This application provides a graphical interface to execute OpenModelica
+simulations with user-defined parameters.
 """
 
 import sys
